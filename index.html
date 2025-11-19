@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lá thư cho Kin</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #ffe6f0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+  .envelope {
+    perspective: 1000px;
+  }
+  .letter {
+    width: 300px;
+    height: 250px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 20px;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+  }
+  .letter.open {
+    transform: rotateY(180deg);
+  }
+  .letter h2, .letter p {
+    margin: 10px 0;
+  }
+  .heart {
+    color: red;
+    font-size: 24px;
+    animation: beat 1s infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+  .floating-heart {
+    position: absolute;
+    font-size: 20px;
+    color: red;
+    animation: floatUp 3s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity:0; }
+  }
+</style>
+</head>
+<body>
+<div class="envelope">
+  <div class="letter" id="letter">
+    <h2>Kin à 💌</h2>
+    <p id="question">Trả lời câu hỏi đầu tiên: Anh có biết em yêu Kin lắm không? =333</p>
+    <input type="text" id="answer" placeholder="Trả lời..." style="padding:5px; border-radius:5px; border:1px solid #ccc;">
+    <button id="submit" style="margin-top:10px; padding:5px 10px; border-radius:5px; cursor:pointer;">Xác nhận</button>
+    <p id="wish" style="display:none;">Kin à, Vợ yêu thương Kin nhiều lắm… từng chút một, từng ngày một.<br><br>Cảm ơn em vì đã xuất hiện trong cuộc đời vợ. Nhờ có anh mà ngày nào của vợ cũng dịu lại, mềm hơn, ấm hơn.<br><br>❤️ Vợ yêu Kin tới vô cực và xa hơn nữa.<br><br>— Và đặc biệt… Chúc Kin một ngày 19/11 thật vui vẻ, hạnh phúc và tràn đầy những điều ngọt ngào. Vợ mong hôm nay (và mọi ngày sau này), em đều được bình yên, được thương, được cười thật nhiều.<br><br>Với vợ, được chúc Kin là một điều may mắn… Và được yêu Kin là một điều tuyệt vời.</p>
+    <div class="heart">❤️</div>
+  </div>
+</div>
+
+<script>
+  const letter = document.getElementById('letter');
+  const question = document.getElementById('question');
+  const wish = document.getElementById('wish');
+  const answerInput = document.getElementById('answer');
+  const submitBtn = document.getElementById('submit');
+
+  const questions = [
+    { q: "Anh có biết em yêu Kin lắm không?", a: ["có", "yes"] },
+    { q: "Kin có nhớ nyc không?", a: ["không", "no"] },
+    { q: "Kin có ghét em không?", a: ["không", "no"] }
+  ];
+  let current = 0;
+
+  function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (10 + Math.random()*20) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => { document.body.removeChild(heart); }, 3000);
+  }
+
+  function nextQuestion() {
+    if(current >= questions.length) {
+      question.style.display = 'none';
+      answerInput.style.display = 'none';
+      submitBtn.style.display = 'none';
+      letter.classList.add('open');
+      wish.style.display = 'block';
+      for(let i=0;i<30;i++){
+        setTimeout(createFloatingHeart, i*100);
+      }
+      return;
+    }
+    question.innerText = "Trả lời câu hỏi: " + questions[current].q;
+    answerInput.value = "";
+  }
+
+  submitBtn.addEventListener('click', () => {
+    const answer = answerInput.value.trim().toLowerCase();
+    if(questions[current].a.some(ans => answer.includes(ans))) {
+      current++;
+      nextQuestion();
+    } else {
+      alert('Ôi không, trả lời đúng đi =)))');
+    }
+  });
+
+  nextQuestion();
+</script>
+
+</body>
+</html>
